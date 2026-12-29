@@ -25,6 +25,7 @@ jobs:
         with:
           name: web-dist
           path: web/out
+          retention-days: 7
 
   # ② 5개 플랫폼 크로스 컴파일(프런트엔드 내장) + zip 패키징
   binaries:
@@ -69,12 +70,14 @@ jobs:
         with:
           name: pkg-${{ matrix.goos }}-${{ matrix.goarch }}
           path: "dist/*.zip"
+          retention-days: 7
       # Linux 원본 바이너리를 따로 업로드해 docker job 에서 재사용한다(이미지 안에서 프런트엔드+Go 를 다시 빌드하지 않도록)
       - if: matrix.goos == 'linux'
         uses: actions/upload-artifact@v4
         with:
           name: bin-linux-${{ matrix.goarch }}
           path: dist/artex-linux-${{ matrix.goarch }}/artex
+          retention-days: 7
 
   # ③ 모든 zip 을 모아 → GitHub Release 생성
   release:
